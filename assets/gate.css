@@ -38,6 +38,8 @@
 
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
+[hidden] { display: none !important; }
+
 body {
   margin: 0;
   min-height: 100vh;
@@ -62,11 +64,13 @@ body {
 
 .gate {
   width: min(100%, 24.5rem);
+  min-width: 0;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 20px;
   padding: 1.6rem 1.4rem 1.4rem;
   box-shadow: var(--shadow);
+  overflow-wrap: anywhere;
 }
 
 .gate-brand {
@@ -80,6 +84,7 @@ body {
 
 .gate-brand::before {
   content: "";
+  flex: 0 0 auto;
   width: 0.58rem;
   height: 0.58rem;
   margin-right: 0.45rem;
@@ -102,21 +107,24 @@ h1 {
   font-size: 0.9rem;
   line-height: 1.6;
   word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 
 body > noscript .gate-help,
-body > .gate-help { text-align: center; }
+body > .gate-help { max-width: 24.5rem; text-align: center; }
 
 label[for="code"] {
   display: block;
   margin-bottom: 0.4rem;
+  color: var(--ink);
   font-size: 0.82rem;
   font-weight: 700;
-  color: var(--ink);
 }
 
 input[type="password"] {
+  display: block;
   width: 100%;
+  min-width: 0;
   min-height: 52px;
   padding: 0.6rem 0.9rem;
   border: 1px solid var(--line-strong);
@@ -146,8 +154,8 @@ input[type="password"]:focus-visible {
   gap: 0.55rem;
   min-height: 44px;
   margin: 0.45rem 0 0.7rem;
-  font-size: 0.92rem;
   color: var(--ink);
+  font-size: 0.92rem;
   cursor: pointer;
   user-select: none;
 }
@@ -186,6 +194,7 @@ button:disabled { opacity: 0.65; cursor: progress; filter: none; transform: none
   font-size: 0.88rem;
   line-height: 1.5;
   word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 
 .gate-status {
@@ -214,18 +223,14 @@ button:disabled { opacity: 0.65; cursor: progress; filter: none; transform: none
   font-weight: 700;
 }
 
-[hidden] { display: none !important; }
-
 html.nr-booting #unlock { display: none; }
 
 html.nr-booting .gate::before {
   content: "확인하는 중…";
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.9rem;
+  display: block;
+  padding: 2.2rem 0 0.9rem;
+  text-align: center;
   color: var(--muted);
-  padding: 2.2rem 0 1.6rem;
   font-size: 0.92rem;
 }
 
@@ -243,6 +248,8 @@ html.nr-booting .gate::after {
 
 @keyframes gate-spin { to { transform: rotate(360deg); } }
 
+:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
@@ -251,5 +258,3 @@ html.nr-booting .gate::after {
   .gate { padding: 1.35rem 1.1rem 1.15rem; border-radius: 16px; }
   h1 { font-size: 1.55rem; }
 }
-
-:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
