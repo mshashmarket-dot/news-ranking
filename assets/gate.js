@@ -66,6 +66,17 @@
       document.open();
       document.write(html);
       document.close();
+      // 공유 링크의 #사건ID 로 바로 이동한다(document.write 뒤에는 브라우저가 스스로 옮기지 않는다).
+      if (location.hash && location.hash.length > 1) {
+        setTimeout(function () {
+          var target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+          if (target) {
+            var box = target.querySelector("details");
+            if (box) box.open = true;
+            target.scrollIntoView({ block: "start" });
+          }
+        }, 60);
+      }
     };
     // 문서를 파싱하는 중에 write 하면 껍데기 뒤에 붙는다. 파싱이 끝난 뒤에 통째로 바꾼다.
     if (document.readyState === "loading") {
